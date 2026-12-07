@@ -11,10 +11,14 @@ Aplikasi produksi untuk mendeteksi transaksi fraud pada file data uji (CSV) meng
 
 ## Cara Menjalankan
 
-### 1. Training Model Backend (Cukup Sekali)
+### 1. Install Dependencies
 ```powershell
-cd fraud_detection_final
-..\.venv\Scripts\python.exe train_models.py
+pip install -r requirements.txt
+```
+
+### 2. Training Model Backend (Cukup Sekali / Opsional jika artefak sudah ada)
+```powershell
+python train_models.py
 ```
 Perintah ini akan menghasilkan:
 - `artifacts/fraud_models.joblib` — model IF & LOF beserta imputer dan scaler yang sudah di-fit
@@ -23,10 +27,9 @@ Perintah ini akan menghasilkan:
 
 *(Opsional: untuk melatih ulang menggunakan seluruh 284.807 baris dataset, tambahkan `--sample-limit 0`.)*
 
-### 2. Menjalankan Dashboard Final
+### 3. Menjalankan Dashboard Final
 ```powershell
-cd fraud_detection_final
-..\.venv\Scripts\streamlit.exe run app.py
+streamlit run app.py
 ```
 
 ## Fitur Dashboard

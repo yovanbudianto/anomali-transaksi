@@ -36,7 +36,7 @@ BEST_CONFIG: Dict[str, Any] = {
     "random_state": 42,
     "train_ratio": 0.80,
     "val_ratio": 0.20,
-    "default_sample_limit": 50000,
+    "default_sample_limit": None,
     "isolation_forest": {
         "experiment_id": "IF-1631",
         "preprocessing": "P3_DropTime_LogAmount_Selective",
@@ -178,8 +178,8 @@ def transform_with_preprocessor(
 
 def train_and_save_models(
     dataset_path: Path = DEFAULT_DATASET_PATH,
-    sample_limit: int | None = 50000,
-    export_sample_test: bool = True,
+    sample_limit: int | None = None,
+    export_sample_test: bool = False,
 ) -> Dict[str, Any]:
     """Melatih model IF & LOF terbaik secara backend dan menyimpan artefaknya."""
     if not dataset_path.exists():
@@ -275,6 +275,7 @@ def train_and_save_models(
         "training_duration_sec": duration_sec,
         "dataset_source": str(dataset_path.name),
         "sample_limit": sample_limit,
+        "total_rows": int(len(df_valid)),
         "train_rows": int(len(df_train)),
         "val_rows": int(len(df_val)),
         "raw_features": features,
@@ -326,25 +327,25 @@ def main() -> None:
         "--data",
         type=Path,
         default=DEFAULT_DATASET_PATH,
-        help="Path ke file dataset CSV pelatihan (default: ../creditcard.csv).",
+        help="Path ke file dataset CSV pelatihan (default: creditcard_train.csv).",
     )
     parser.add_argument(
         "--sample-limit",
         type=int,
-        default=50000,
-        help="Jumlah sampel stratified (default: 50000 sesuai eksperimen; isi 0 untuk seluruh dataset).",
+        default=0,
+        help="Jumlah sampel stratified (default: 0 = seluruh dataset creditcard_train.csv).",
     )
     parser.add_argument(
-        "--no-sample-test",
+        "--export-sample-test",
         action="store_true",
-        help="Jangan ekspor sample_test_data.csv.",
+        help="Ekspor split validasi ke sample_test_data.csv (opsional, default tidak diekspor).",
     )
     args = parser.parse_args()
     limit = None if args.sample_limit <= 0 else int(args.sample_limit)
     train_and_save_models(
         dataset_path=args.data,
         sample_limit=limit,
-        export_sample_test=not args.no_sample_test,
+        export_sample_test=bool(args.export_sample_test),
     )
 
 

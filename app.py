@@ -24,7 +24,12 @@ from inference import (
     predict_by_score,
     score_test_dataframe,
 )
-from train_models import MODEL_BUNDLE_PATH, SAMPLE_TEST_PATH
+from train_models import (
+    DEFAULT_DATASET_PATH,
+    MODEL_BUNDLE_PATH,
+    SAMPLE_TEST_PATH,
+    train_and_save_models,
+)
 
 
 st.set_page_config(
@@ -146,12 +151,21 @@ st.caption(
 )
 
 if not MODEL_BUNDLE_PATH.exists():
-    st.error(
-        "Artefak model backend (`artifacts/fraud_models.joblib`) belum ditemukan.\n\n"
-        "Jalankan perintah berikut sekali di terminal untuk melatih model backend:\n"
-        "```bash\npython train_models.py\n```"
-    )
-    st.stop()
+    if DEFAULT_DATASET_PATH.exists():
+        with st.spinner(
+            f"Melatih model backend menggunakan seluruh data `{DEFAULT_DATASET_PATH.name}`..."
+        ):
+            train_and_save_models(
+                dataset_path=DEFAULT_DATASET_PATH,
+                sample_limit=None,
+                export_sample_test=False,
+            )
+    else:
+        st.error(
+            f"Artefak model (`{MODEL_BUNDLE_PATH.name}`) dan dataset pelatihan "
+            f"(`{DEFAULT_DATASET_PATH.name}`) tidak ditemukan."
+        )
+        st.stop()
 
 bundle = get_trained_bundle()
 meta = bundle["metadata"]
@@ -258,9 +272,11 @@ st.sidebar.button(
 
 st.sidebar.divider()
 with st.sidebar.expander("📌 Info Model Backend (Terkunci)", expanded=False):
+    total_rows = meta.get("total_rows", meta["train_rows"] + meta["val_rows"])
     st.markdown(
         f"**Dilatih pada:** `{meta['trained_at']}`  \n"
-        f"**Data latih:** `{meta['train_rows']:,}` baris (`{meta['dataset_source']}`)  \n\n"
+        f"**Sumber data:** `{meta['dataset_source']}` (`{total_rows:,}` baris)  \n"
+        f"**Split:** `{meta['train_rows']:,}` train / `{meta['val_rows']:,}` validasi  \n\n"
         f"**Isolation Forest (`{if_meta['experiment_id']}`)**  \n"
         f"- Preprocessing: `{if_meta['preprocessing']}`  \n"
         f"- `n_estimators`: `{if_meta['n_estimators']}`  \n"

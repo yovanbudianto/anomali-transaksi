@@ -1,10 +1,11 @@
 {
-  "trained_at": "2026-12-07 16:05:12",
-  "training_duration_sec": 129.81,
+  "trained_at": "2026-12-07 21:41:09",
+  "training_duration_sec": 1171.07,
   "dataset_source": "creditcard_train.csv",
-  "sample_limit": 50000,
-  "train_rows": 40000,
-  "val_rows": 10000,
+  "sample_limit": null,
+  "total_rows": 226980,
+  "train_rows": 181584,
+  "val_rows": 45396,
   "raw_features": [
     "Time",
     "V1",
@@ -46,9 +47,9 @@
     "contamination": "auto",
     "random_state": 42,
     "default_anomaly_rate_pct": 0.1,
-    "default_threshold_score": 0.19366704709601412,
-    "val_score_min": -0.17290748157294333,
-    "val_score_max": 0.25981962381124135
+    "default_threshold_score": 0.16542051257978463,
+    "val_score_min": -0.17261385878677937,
+    "val_score_max": 0.297261587720417
   },
   "lof": {
     "experiment_id": "LOF-1101",
@@ -57,8 +58,8 @@
     "metric": "cosine",
     "novelty": true,
     "default_anomaly_rate_pct": 0.15,
-    "default_threshold_score": 0.07090736784874307,
-    "val_score_min": -0.5698475409271022,
-    "val_score_max": 1.1645072045441918
+    "default_threshold_score": 1.9423877658129474,
+    "val_score_min": -0.5991618382672822,
+    "val_score_max": 10.19435776667666
   }
 }

@@ -1,1 +1,4 @@
-creditcard_train.csv
+/artifacts/fraud_models.joblib
+/creditcard_train.csv
+/__pycache__/
+*.pyc

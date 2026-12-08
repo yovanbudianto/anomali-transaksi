@@ -20,16 +20,13 @@ pip install -r requirements.txt
 ```powershell
 python train_models.py
 ```
-Perintah ini akan menghasilkan:
+Perintah ini melatih model menggunakan **seluruh data** pada `creditcard_train.csv` dan menghasilkan:
 - `artifacts/fraud_models.joblib` — model IF & LOF beserta imputer dan scaler yang sudah di-fit
 - `artifacts/model_metadata.json` — ringkasan metadata dan threshold default
-- `sample_test_data.csv` — contoh file uji (10.000 baris unseen dari split 20%)
-
-*(Opsional: untuk melatih ulang menggunakan seluruh 284.807 baris dataset, tambahkan `--sample-limit 0`.)*
 
 ### 3. Menjalankan Dashboard Final
 ```powershell
-streamlit run app.py
+python -m streamlit run app.py
 ```
 
 ## Fitur Dashboard
